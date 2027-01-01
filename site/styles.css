@@ -174,11 +174,13 @@ input {
   color: var(--ink);
 }
 
-.brand svg {
+.brand svg,
+.brand img {
   width: 28px;
   height: 28px;
   display: block;
-  border-radius: 7px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .nav-links {
