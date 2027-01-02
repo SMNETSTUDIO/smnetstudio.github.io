@@ -3,43 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#fbfbfd" id="themeColor" />
-  <title>SMNET Studio（神墨）— 独立开发者与自托管开源项目</title>
+  <meta name="theme-color" content="#fafafa" id="themeColor" />
+  <title>SMNET Studio — 自托管 AI 与实时互动软件工作室 | 开源基础设施与商业授权</title>
   <meta
     name="description"
-    content="你好，我是神墨（SMNET Studio）。专注打造自托管开源工具，涵盖 WeChat-AI 微信角色扮演平台、StarLive 直播互动系统、MCSP 服务器面板与 Cloudflare 边缘工具。"
+    content="SMNET Studio 专注构建私有可控的商业级开源软件：涵盖 WeChat-AI 微信角色扮演平台、StarLive 双擎实时直播系统、File-Transfer 边缘传输与 MCSP 面板。支持单命令自托管、官方商业授权与私有化定制交付。"
   />
-  <meta property="og:title" content="SMNET Studio（神墨）— 独立开发者与开源作品集" />
+  <meta property="og:title" content="SMNET Studio — 自托管 AI 与实时互动软件工作室" />
   <meta
     property="og:description"
-    content="WeChat-AI、StarLive、File-Transfer、MCSP 等 11+ 开源项目主页 · 商务与广告合作 smnetstudio@duck.com。"
+    content="WeChat-AI、StarLive、File-Transfer、MCSP 等开源基础设施套件 · 3,028+ GitHub Stars · 商业授权、私有化交付与生态合作 smnetstudio@duck.com。"
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://smnetstudio.github.io/" />
-  <meta property="og:image" content="https://smnetstudio.github.io/avatar.jpg" />
+  <meta property="og:image" content="https://smnetstudio.github.io/og.jpg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
   <meta property="og:site_name" content="SMNET Studio" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="SMNET Studio（神墨）" />
-  <meta name="twitter:description" content="独立开发者与自托管开源工具集 · 3,025+ GitHub Stars。" />
-  <meta name="twitter:image" content="https://smnetstudio.github.io/avatar.jpg" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SMNET Studio — 自托管 AI 与实时互动软件工作室" />
+  <meta
+    name="twitter:description"
+    content="零厂商锁定的开源 AI 智能体、实时直播与边缘基础设施套件 · 提供官方商业授权与私有化交付。"
+  />
+  <meta name="twitter:image" content="https://smnetstudio.github.io/og.jpg" />
   <link rel="canonical" href="https://smnetstudio.github.io/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    media="print"
+    onload="this.media='all'"
   />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    />
+  </noscript>
   <link rel="stylesheet" href="./styles.css" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "神墨 (SMNET Studio)",
-      "alternateName": "SMNETSTUDIO",
+      "@type": "Organization",
+      "name": "SMNET Studio",
+      "alternateName": "神墨工作室",
       "url": "https://smnetstudio.github.io/",
-      "image": "https://smnetstudio.github.io/avatar.jpg",
+      "logo": "https://smnetstudio.github.io/favicon.svg",
+      "image": "https://smnetstudio.github.io/og.jpg",
       "email": "mailto:smnetstudio@duck.com",
+      "foundingDate": "2024",
+      "founder": {
+        "@type": "Person",
+        "name": "神墨 (Shenmo)"
+      },
       "sameAs": [
         "https://github.com/SMNETSTUDIO",
         "https://t.me/smnetstudio",
@@ -51,7 +71,9 @@
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem("wa_studio_theme");
+        var savedTheme =
+          localStorage.getItem("smnet_theme") ||
+          localStorage.getItem("wa_studio_theme");
         var theme =
           savedTheme === "dark" || savedTheme === "light"
             ? savedTheme
@@ -60,8 +82,10 @@
               : "light";
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.getElementById("themeColor");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#fbfbfd");
-        var savedLang = localStorage.getItem("wa_studio_lang");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#08090a" : "#fafafa");
+        var savedLang =
+          localStorage.getItem("smnet_lang") ||
+          localStorage.getItem("wa_studio_lang");
         var lang = savedLang === "en" ? "en" : "zh";
         document.documentElement.setAttribute("data-lang", lang);
         document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
@@ -80,28 +104,65 @@
         <a href="https://smnetstudio.github.io/" aria-current="page">SMNET Studio</a>
         <a href="https://smnetstudio.github.io/WeChat-AI/">WeChat-AI</a>
         <a href="https://smnetstudio.github.io/StarLive/">StarLive</a>
+        <a href="https://smnetstudio.github.io/WeChat-AI/docs.html">Docs</a>
       </nav>
-      <span class="eco-meta" data-i18n="ecoTag">Open Source · Self-Hosted</span>
+      <span class="eco-meta" data-i18n="ecoTag">开源自托管 · 商业授权 · 私有化交付</span>
     </div>
   </div>
 
-  <!-- Sticky Frosted Navigation -->
+  <!-- Sticky Frosted Studio Header -->
   <header id="site-header">
     <div class="wrap nav-inner">
       <a class="brand" href="#top" id="brandLink" aria-label="SMNET Studio Home">
-        <img src="./avatar.jpg" width="26" height="26" alt="" decoding="async" />
-        <span>SMNET Studio</span>
+        <svg class="brand-mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
+          <defs>
+            <linearGradient id="navSmBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2a2f38" />
+              <stop offset="55%" stop-color="#13161c" />
+              <stop offset="100%" stop-color="#08090b" />
+            </linearGradient>
+            <linearGradient id="navSmRim" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06" />
+            </linearGradient>
+            <linearGradient id="navSmDot" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5cb3ff" />
+              <stop offset="100%" stop-color="#0066dc" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#navSmBg)" />
+          <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="url(#navSmRim)" stroke-width="1.5" />
+          <path
+            d="M34.5 21.5H23.2c-3.4 0-5.7 2-5.7 5s2.3 4.8 5.7 4.8h5.6c3.4 0 5.7 2 5.7 5s-2.3 5-5.7 5H17.5"
+            fill="none"
+            stroke="#f4f5f8"
+            stroke-width="4.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="44.8" cy="21.8" r="4.3" fill="url(#navSmDot)" />
+          <rect x="42.1" y="30.5" width="5.4" height="12.2" rx="2.7" fill="#f4f5f8" />
+        </svg>
+        <span class="brand-name">SMNET Studio</span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#featured" data-i18n="navFeatured">代表作品</a>
-        <a href="#projects" data-i18n="navProjects">开源目录</a>
-        <a href="#stack" data-i18n="navStack">技术栈</a>
-        <a href="#about" data-i18n="navAbout">理念</a>
-        <a href="#contact" data-i18n="navContact">联系与合作</a>
+        <a href="#products" data-i18n="navProducts">旗舰产品</a>
+        <a href="#suite" data-i18n="navSuite">产品矩阵</a>
+        <a href="#architecture" data-i18n="navArch">工程标准</a>
+        <a href="#commercial" data-i18n="navCommercial">商业授权</a>
+        <a href="#contact" data-i18n="navContact">关于与联系</a>
       </nav>
 
       <div class="nav-actions">
+        <button class="nav-search-trigger" id="navSearchBtn" type="button" aria-label="检索产品矩阵">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span class="nav-search-text" data-i18n="navSearchLabel">检索</span>
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
         <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色/深色主题" title="切换主题">
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -113,18 +174,19 @@
           </svg>
         </button>
         <a
-          class="btn btn-primary btn-xs"
+          class="icon-btn icon-only"
           id="navGithub"
           href="https://github.com/SMNETSTUDIO"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="GitHub Profile"
+          aria-label="SMNET Studio GitHub"
+          title="GitHub"
         >
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
           </svg>
-          <span class="nav-gh-label">GitHub</span>
         </a>
+        <a class="btn btn-primary btn-xs nav-cta" id="navCommercialBtn" href="#commercial" data-i18n="navBizCta">商务合作</a>
         <button class="icon-btn" id="mobileMenuBtn" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileDrawer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />
@@ -136,213 +198,386 @@
 
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <nav aria-label="Mobile navigation">
-      <a href="#featured" data-i18n="navFeatured">代表作品</a>
-      <a href="#projects" data-i18n="navProjects">开源目录</a>
-      <a href="#stack" data-i18n="navStack">技术栈</a>
-      <a href="#about" data-i18n="navAbout">理念</a>
-      <a href="#contact" data-i18n="navContact">联系与合作</a>
+      <a href="#products" data-i18n="navProducts">旗舰产品</a>
+      <a href="#suite" data-i18n="navSuite">产品矩阵</a>
+      <a href="#architecture" data-i18n="navArch">工程标准</a>
+      <a href="#commercial" data-i18n="navCommercial">商业授权</a>
+      <a href="#contact" data-i18n="navContact">关于与联系</a>
       <div class="drawer-divider" aria-hidden="true"></div>
       <a href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer">WeChat-AI ↗</a>
       <a href="https://smnetstudio.github.io/StarLive/" target="_blank" rel="noopener noreferrer">StarLive ↗</a>
+      <a href="https://smnetstudio.github.io/WeChat-AI/docs.html" target="_blank" rel="noopener noreferrer">Docs Hub ↗</a>
+      <a class="drawer-cta" href="#commercial" data-i18n="navBizCta">商务合作</a>
     </nav>
   </div>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Hero Section -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="heroEyebrow">SMNET Studio · 神墨</p>
+          <p class="eyebrow" data-i18n="heroEyebrow">SMNET STUDIO // 独立软件与基础设施工程</p>
           <h1>
-            <span data-i18n="heroTitleMain">专注自托管开源工程。</span>
-            <span class="tone-muted" data-i18n="heroTitleSub">把数据与控制权交还给你。</span>
+            <span data-i18n="heroTitleMain">构建私有可控的商业级开源软件。</span>
+            <span class="tone-muted" data-i18n="heroTitleSub">零厂商锁定，从单机延伸至生产舰队。</span>
           </h1>
           <p class="hero-lead" data-i18n="heroLead">
-            独立开发者，长期围绕 AI 智能体、实时直播互动、游戏服务器面板与 Cloudflare 边缘工具进行设计与开源，追求开箱即用、可自部署、不绑架云厂商的工程体验。
+            专注研发可完全私有化掌控的 AI 智能体对话平台、双擎实时直播互动系统与边缘基础设施套件。既支持单条命令开箱自部署，亦提供官方商业授权、品牌定制与企业级交付支持。
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary btn-lg" id="heroProjectsBtn" href="#projects">
-              <span data-i18n="heroCtaProjects">浏览开源作品</span>
+            <a class="btn btn-primary btn-lg" id="heroProductsBtn" href="#products">
+              <span data-i18n="heroCtaProducts">探索旗舰产品</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
-            <a class="btn btn-secondary btn-lg" id="heroContactBtn" href="#contact" data-i18n="heroCtaContact">商务与社区合作</a>
+            <a class="btn btn-secondary btn-lg" id="heroCommercialBtn" href="#commercial" data-i18n="heroCtaCommercial">商业授权与定制</a>
+          </div>
+
+          <!-- Quick Deploy CLI Strip -->
+          <div class="hero-cli" aria-label="Quick deploy command">
+            <div class="hero-cli-tabs" role="tablist" aria-label="CLI product target">
+              <button class="cli-tab" id="cliTabWechat" type="button" role="tab" aria-selected="true" data-cli="wechat">WeChat-AI</button>
+              <button class="cli-tab" id="cliTabStarlive" type="button" role="tab" aria-selected="false" data-cli="starlive">StarLive</button>
+            </div>
+            <div class="hero-cli-bar">
+              <code id="heroCliCmd">git clone https://github.com/SMNETSTUDIO/WeChat-AI && docker compose up -d</code>
+              <button class="cli-copy-btn" id="heroCliCopyBtn" type="button" aria-label="复制部署命令" title="复制命令">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Studio Telemetry Monolith -->
-        <aside class="profile-card" aria-label="SMNET Studio profile summary">
-          <div class="profile-head">
-            <img class="profile-avatar" src="./avatar.jpg" width="64" height="64" alt="神墨 SMNET Studio 头像" />
-            <div class="profile-identity">
-              <div class="profile-name" data-i18n="profileName">神墨 · SMNET Studio</div>
-              <div class="profile-handle">@SMNETSTUDIO · EST. 2024</div>
-            </div>
-          </div>
-          <p class="profile-bio" data-i18n="profileBio">
-            代码语言涉猎 TypeScript、Go、Python、JavaScript 与 PHP，持续维护面向个人与小团队的自托管应用。
-          </p>
-
-          <div class="metrics-grid">
-            <div class="metric">
-              <div class="metric-value" id="statStars">3,025+</div>
-              <div class="metric-label" data-i18n="statStarsLabel">累计 Stars</div>
-            </div>
-            <div class="metric">
-              <div class="metric-value" id="statForks">1,560+</div>
-              <div class="metric-label" data-i18n="statForksLabel">累计 Forks</div>
-            </div>
-            <div class="metric">
-              <div class="metric-value" id="statRepos">12</div>
-              <div class="metric-label" data-i18n="statReposLabel">公开仓库</div>
-            </div>
-            <div class="metric">
-              <div class="metric-value" id="statFollowers">118+</div>
-              <div class="metric-label" data-i18n="statFollowersLabel">关注者</div>
+        <!-- Interactive Multi-Product Studio Workbench -->
+        <aside class="workbench" id="heroWorkbench" aria-label="SMNET Studio interactive product console">
+          <div class="wb-chrome">
+            <div class="wb-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="wb-title" id="wbWindowTitle">WeChat-AI · iLink Runtime</div>
+            <div class="wb-status" id="wbStatusChip">
+              <span class="wb-status-dot" aria-hidden="true"></span>
+              <span id="wbStatusText">Production</span>
             </div>
           </div>
 
-          <div class="spectrum-block" aria-label="Repository language distribution">
-            <div class="spectrum-head">
-              <span data-i18n="spectrumLabel">语言分布</span>
-              <span class="spectrum-sub" id="spectrumTotal">11 repos</span>
-            </div>
-            <div class="spectrum-bar" id="langSpectrumBar" role="img" aria-label="Language breakdown bar"></div>
-            <div class="spectrum-legend" id="langSpectrumLegend"></div>
+          <div class="wb-tabs" role="tablist" aria-label="Product console tabs">
+            <button class="wb-tab" id="wbTabWechat" type="button" role="tab" aria-selected="true" data-wb="wechat">WeChat-AI · v0.13</button>
+            <button class="wb-tab" id="wbTabStarlive" type="button" role="tab" aria-selected="false" data-wb="starlive">StarLive · Live</button>
+            <button class="wb-tab" id="wbTabEdge" type="button" role="tab" aria-selected="false" data-wb="edge">Edge &amp; Infra</button>
           </div>
 
-          <a class="profile-flagship" href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="flagshipLinkLabel">旗舰项目 · WeChat-AI 官网</span>
-            <span class="sub">/WeChat-AI/ ›</span>
-          </a>
+          <div class="wb-stage" id="wbStage" role="tabpanel" aria-labelledby="wbTabWechat">
+            <!-- SSR default markup for WeChat-AI (zero CLS before JS) -->
+            <div class="wb-pane">
+              <div class="wb-meta-line">
+                <span class="wb-mono">iLink Direct · PostgreSQL 17 · Tools Isolation</span>
+                <span class="wb-badge is-green">ONLINE</span>
+              </div>
+              <div class="wb-chat-stream">
+                <div class="wb-bubble is-user">刚加完班到家，有点累，顺便帮我查下明早香港天气</div>
+                <div class="wb-tool-call">
+                  <span class="wb-tool-tag">gateway</span>
+                  <span>parallel-mcp.search("Hong Kong weather") → 24°C Clear · 182ms</span>
+                </div>
+                <div class="wb-bubble is-bot">先歇一会儿喝点温水吧。我记得你不爱喝冰的。明早香港多云转晴 24°C，出门不用带伞。</div>
+              </div>
+              <div class="wb-telemetry-row">
+                <span class="wb-chip">AES-256-GCM</span>
+                <span class="wb-chip">Chatflow SSRF Guard</span>
+                <span class="wb-chip">CF Worker LB</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-footer">
+            <a class="wb-foot-link" id="wbPrimaryLink" href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer">
+              <span id="wbPrimaryLabel">访问 WeChat-AI 官网</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="wb-foot-link is-muted" id="wbSecondaryLink" href="https://github.com/SMNETSTUDIO/WeChat-AI" target="_blank" rel="noopener noreferrer">
+              <span id="wbSecondaryLabel">GitHub 源码</span>
+              <span aria-hidden="true">›</span>
+            </a>
+          </div>
         </aside>
       </div>
     </section>
 
-    <!-- Flagship Showcase -->
-    <section class="section section-alt" id="featured">
+    <!-- Hairline Studio Telemetry Strip -->
+    <section class="telemetry-strip" aria-label="Studio open-source metrics">
+      <div class="wrap telemetry-grid">
+        <div class="telemetry-cell">
+          <div class="telemetry-value" id="statStars">3,028+</div>
+          <div class="telemetry-label" data-i18n="statStarsLabel">开源生态累计 Stars</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-value" id="statForks">1,560+</div>
+          <div class="telemetry-label" data-i18n="statForksLabel">累计 Forks 与私有部署</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-value" id="statActiveProducts">8</div>
+          <div class="telemetry-label" data-i18n="statActiveLabel">活跃维护核心产品</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-value">100%</div>
+          <div class="telemetry-label" data-i18n="statOwnershipLabel">数据主权 · 零云厂商锁定</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Product Platforms -->
+    <section class="section section-alt" id="products">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-kicker" data-i18n="featuredKicker">Selected Works</p>
+          <p class="section-kicker" data-i18n="productsKicker">FLAGSHIP PLATFORMS</p>
           <h2>
-            <span data-i18n="featuredTitleMain">代表性自托管项目。</span>
-            <span class="tone-muted" data-i18n="featuredTitleSub">开箱即用，独立运维。</span>
+            <span data-i18n="productsTitleMain">两款旗舰自托管产品线。</span>
+            <span class="tone-muted" data-i18n="productsTitleSub">按生产级架构标准交付。</span>
           </h2>
-          <p data-i18n="featuredLead">从对话智能体到实时音视频互动，均支持 Docker 一键部署与无厂商锁定架构。</p>
+          <p data-i18n="productsLead">从高并发对话智能体到双擎音视频直播平台，均内置完整管理后台、安全边界与单命令容器化部署。</p>
         </div>
 
-        <div class="featured-grid">
-          <!-- WeChat-AI Showcase Card -->
-          <article class="featured-card reveal">
-            <div class="featured-media is-wechat-stage" aria-hidden="true">
-              <div class="mini-window">
-                <div class="mw-bar">
-                  <div class="mw-dots"><span></span><span></span><span></span></div>
-                  <div class="mw-title">WeChat-AI · iLink Console</div>
-                  <div class="mw-pill-tag is-green">Online</div>
+        <div class="flagship-grid">
+          <!-- WeChat-AI -->
+          <article class="flagship-card reveal">
+            <div class="flagship-top">
+              <div class="flagship-identity">
+                <div class="product-icon is-wechat" aria-hidden="true">
+                  <svg viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="wcCardIcon" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#3ca8ff" />
+                        <stop offset="100%" stop-color="#0066dc" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="url(#wcCardIcon)" />
+                    <path
+                      d="M44.5 34.5c0 7.1-6.5 12.6-14.6 12.6-1.9 0-3.7-.3-5.4-.9l-6.3 3.1 1.5-5.6c-2.6-2.3-4.2-5.6-4.2-9.2 0-7.1 6.5-12.6 14.4-12.6 1.5 0 2.9.2 4.3.5"
+                      fill="none"
+                      stroke="#ffffff"
+                      stroke-width="3.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path d="M44 13.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9z" fill="#ffffff" />
+                  </svg>
                 </div>
-                <div class="mw-body mw-chat">
-                  <div class="mw-bubble is-user" data-i18n="mwChatUser">刚加完班到家，有点累</div>
-                  <div class="mw-bubble is-bot" data-i18n="mwChatBot">先去洗个热水澡吧，我记得你不爱喝冰的，今晚好好歇一会儿。</div>
-                  <div class="mw-chip-row">
-                    <span class="mw-chip">PostgreSQL 17</span>
-                    <span class="mw-chip">Parallel MCP</span>
-                    <span class="mw-chip">Chatflow</span>
+                <div>
+                  <div class="flagship-name-row">
+                    <h3>WeChat-AI</h3>
+                    <span class="ver-tag">v0.13.1</span>
+                  </div>
+                  <div class="flagship-sub" data-i18n="wcSubtitle">自托管微信角色扮演对话平台</div>
+                </div>
+              </div>
+              <div class="flagship-telemetry">
+                <span class="star-inline" id="featWechatStars">2,049 ★</span>
+                <span class="sep-dot">·</span>
+                <span id="featWechatForks">1,295 forks</span>
+              </div>
+            </div>
+
+            <div class="flagship-license-row">
+              <span class="license-pill is-restricted" data-i18n="wcLicense">Apache-2.0 + Commons Clause · 商业使用需授权</span>
+            </div>
+
+            <div class="flagship-visual is-wechat-stage" aria-hidden="true">
+              <div class="stage-frame is-light">
+                <div class="sf-bar">
+                  <div class="sf-dots"><span></span><span></span><span></span></div>
+                  <div class="sf-label">wechat-ai / fleet-console</div>
+                  <div class="sf-pill is-green">iLink Ready</div>
+                </div>
+                <div class="sf-grid">
+                  <div class="sf-stat-box">
+                    <div class="sf-k">STORAGE</div>
+                    <div class="sf-v">PostgreSQL 17</div>
+                  </div>
+                  <div class="sf-stat-box">
+                    <div class="sf-k">ISOLATION</div>
+                    <div class="sf-v">Tools Gateway</div>
+                  </div>
+                  <div class="sf-flow-line">
+                    <span class="sf-node">WeChat iLink</span>
+                    <span class="sf-arrow">→</span>
+                    <span class="sf-node is-accent">Chatflow Engine</span>
+                    <span class="sf-arrow">→</span>
+                    <span class="sf-node">LLM / MCP</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="featured-body">
-              <div class="featured-meta">
-                <span>TypeScript</span>
-                <span class="meta-sep">·</span>
-                <span id="featWechatStars">2,046 ★</span>
-                <span class="meta-sep">·</span>
-                <span id="featWechatForks">1,295 forks</span>
+            <p class="flagship-desc" data-i18n="featWechatDesc">
+              直连腾讯 iLink 协议，默认 PostgreSQL 主存储与可选厂商无关 Redis 缓存。集成扫码绑定多机器人、人设与表情包广场、可视化 Chatflow 编排、隔离式 AI 工具网关与 Cloudflare Worker 多节点舰队。
+            </p>
+
+            <dl class="spec-grid">
+              <div>
+                <dt data-i18n="wcSpec1K">数据与存储</dt>
+                <dd data-i18n="wcSpec1V">PostgreSQL 17 主存储 · 可选通用 Redis</dd>
               </div>
-              <h3>WeChat-AI</h3>
-              <p data-i18n="featWechatDesc">
-                自托管微信角色扮演对话服务：直连腾讯 iLink，PostgreSQL 主存储与可选通用 Redis，内置人设与表情包广场、Chatflow 编排、隔离式 AI 工具网关与多节点舰队。
-              </p>
-              <div class="featured-actions">
-                <a class="btn btn-primary btn-sm" href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer" data-i18n="visitWebsite">访问官网</a>
-                <a class="link-chevron" href="https://github.com/SMNETSTUDIO/WeChat-AI" target="_blank" rel="noopener noreferrer">
-                  <span data-i18n="viewGithubLink">GitHub 仓库</span>
-                  <span aria-hidden="true">›</span>
-                </a>
+              <div>
+                <dt data-i18n="wcSpec2K">安全边界</dt>
+                <dd data-i18n="wcSpec2V">AES-256-GCM 凭证 · 隔离式工具网关</dd>
               </div>
+              <div>
+                <dt data-i18n="wcSpec3K">编排能力</dt>
+                <dd data-i18n="wcSpec3V">Chatflow 图形流 · Parallel Search MCP</dd>
+              </div>
+              <div>
+                <dt data-i18n="wcSpec4K">运维交付</dt>
+                <dd data-i18n="wcSpec4V">四端控制台 · 多节点租约与差量 OTA</dd>
+              </div>
+            </dl>
+
+            <div class="flagship-actions">
+              <a class="btn btn-primary btn-sm" href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer" data-i18n="visitWebsite">访问产品官网</a>
+              <a class="btn btn-secondary btn-sm" href="https://smnetstudio.github.io/WeChat-AI/docs.html" target="_blank" rel="noopener noreferrer" data-i18n="openDocs">在线文档</a>
+              <a class="link-chevron" href="https://github.com/SMNETSTUDIO/WeChat-AI" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="viewGithubLink">GitHub 仓库</span>
+                <span aria-hidden="true">›</span>
+              </a>
+              <button class="link-chevron link-btn" type="button" data-inquire="license">
+                <span data-i18n="inquireLicenseLink">商业授权咨询</span>
+                <span aria-hidden="true">›</span>
+              </button>
             </div>
           </article>
 
-          <!-- StarLive Showcase Card -->
-          <article class="featured-card reveal">
-            <div class="featured-media is-cinema-stage" aria-hidden="true">
-              <div class="mini-window is-dark">
-                <div class="mw-bar">
-                  <div class="mw-dots"><span></span><span></span><span></span></div>
-                  <div class="mw-title">StarLive · Broadcast Monitor</div>
-                  <div class="mw-pill-tag is-live">LIVE</div>
+          <!-- StarLive -->
+          <article class="flagship-card reveal">
+            <div class="flagship-top">
+              <div class="flagship-identity">
+                <div class="product-icon is-starlive" aria-hidden="true">
+                  <svg viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="slCardIcon" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#2286f6" />
+                        <stop offset="100%" stop-color="#074fa8" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="url(#slCardIcon)" />
+                    <rect x="13" y="18" width="38" height="28" rx="10" fill="none" stroke="#ffffff" stroke-width="3.6" />
+                    <path d="M32 24.5l1.9 5.2 5.2 1.9-5.2 1.9-1.9 5.2-1.9-5.2-5.2-1.9 5.2-1.9z" fill="#ffffff" />
+                    <circle cx="48.5" cy="19.5" r="5.5" fill="#ff453a" stroke="#1268d2" stroke-width="2" />
+                  </svg>
                 </div>
-                <div class="mw-body mw-cinema">
-                  <div class="mw-stage-top">
-                    <span class="mw-codec">HLS fMP4 · MediaMTX / Mux</span>
-                    <span class="mw-coin">12,600 SC</span>
+                <div>
+                  <div class="flagship-name-row">
+                    <h3 data-i18n="featStarliveTitle">StarLive 星播</h3>
+                    <span class="ver-tag">MediaMTX + Mux</span>
                   </div>
-                  <div class="mw-danmaku-list">
-                    <span class="mw-dm is-left" data-i18n="mwDm1">画面很清晰，延迟低太多了</span>
-                    <span class="mw-dm is-right" data-i18n="mwDm2">星光流星 ×1 (+120 SC)</span>
+                  <div class="flagship-sub" data-i18n="slSubtitle">可自部署的双擎实时直播互动平台</div>
+                </div>
+              </div>
+              <div class="flagship-telemetry">
+                <span class="star-inline" id="featStarliveStars">179 ★</span>
+                <span class="sep-dot">·</span>
+                <span id="featStarliveForks">76 forks</span>
+              </div>
+            </div>
+
+            <div class="flagship-license-row">
+              <span class="license-pill is-commercial" data-i18n="slLicense">Apache-2.0 · 允许商用分发与二开</span>
+            </div>
+
+            <div class="flagship-visual is-cinema-stage" aria-hidden="true">
+              <div class="stage-frame is-dark">
+                <div class="sf-bar">
+                  <div class="sf-dots"><span></span><span></span><span></span></div>
+                  <div class="sf-label">starlive / broadcast-node</div>
+                  <div class="sf-pill is-live">LIVE</div>
+                </div>
+                <div class="sf-grid">
+                  <div class="sf-stat-box is-dark">
+                    <div class="sf-k">INGEST</div>
+                    <div class="sf-v">RTMP → HLS fMP4</div>
                   </div>
-                  <div class="mw-stage-foot">
-                    <div class="mw-eq"><span></span><span></span><span></span><span></span></div>
-                    <span class="mw-room-label">room:1024 · Socket.IO</span>
+                  <div class="sf-stat-box is-dark">
+                    <div class="sf-k">LEDGER</div>
+                    <div class="sf-v">StarCoin · Atomic</div>
+                  </div>
+                  <div class="sf-flow-line is-dark">
+                    <span class="sf-node is-dark">OBS / WebRTC</span>
+                    <span class="sf-arrow">→</span>
+                    <span class="sf-node is-dark-accent">Socket.IO</span>
+                    <span class="sf-arrow">→</span>
+                    <span class="sf-node is-dark">EPay / Stripe</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="featured-body">
-              <div class="featured-meta">
-                <span>TypeScript</span>
-                <span class="meta-sep">·</span>
-                <span id="featStarliveStars">179 ★</span>
-                <span class="meta-sep">·</span>
-                <span id="featStarliveForks">76 forks</span>
+            <p class="flagship-desc" data-i18n="featStarliveDesc">
+              独立 NestJS 后端与 Socket.IO 长连接架构，后台一键切换自托管 MediaMTX 或云端 Mux 推流。内建弹幕礼物、红包抽奖、星币虚拟经济、多支付网关与 FFmpeg 录播 Worker。
+            </p>
+
+            <dl class="spec-grid">
+              <div>
+                <dt data-i18n="slSpec1K">推流引擎</dt>
+                <dd data-i18n="slSpec1V">MediaMTX 自托管 / Mux 云端热切换</dd>
               </div>
-              <h3 data-i18n="featStarliveTitle">StarLive 星播</h3>
-              <p data-i18n="featStarliveDesc">
-                可自部署的直播互动平台：推流支持自托管 MediaMTX 与云端 Mux 无缝切换，基于 Socket.IO 实现实时弹幕与互动，并内置星币（StarCoin）虚拟经济系统。
-              </p>
-              <div class="featured-actions">
-                <a class="btn btn-primary btn-sm" href="https://smnetstudio.github.io/StarLive/" target="_blank" rel="noopener noreferrer" data-i18n="visitWebsite">访问官网</a>
-                <a class="link-chevron" href="https://github.com/SMNETSTUDIO/StarLive" target="_blank" rel="noopener noreferrer">
-                  <span data-i18n="viewGithubLink">GitHub 仓库</span>
-                  <span aria-hidden="true">›</span>
-                </a>
+              <div>
+                <dt data-i18n="slSpec2K">互动与经济</dt>
+                <dd data-i18n="slSpec2V">弹幕礼物 · 红包抽奖 · 幂等星币账本</dd>
               </div>
+              <div>
+                <dt data-i18n="slSpec3K">支付适配</dt>
+                <dd data-i18n="slSpec3V">支付宝 · 微信 APIv3 · Stripe · EPay</dd>
+              </div>
+              <div>
+                <dt data-i18n="slSpec4K">一体化交付</dt>
+                <dd data-i18n="slSpec4V">单端口 :3000 托管 · 独立录播 Worker</dd>
+              </div>
+            </dl>
+
+            <div class="flagship-actions">
+              <a class="btn btn-primary btn-sm" href="https://smnetstudio.github.io/StarLive/" target="_blank" rel="noopener noreferrer" data-i18n="visitWebsite">访问产品官网</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/SMNETSTUDIO/StarLive/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" data-i18n="openArchDocs">架构文档</a>
+              <a class="link-chevron" href="https://github.com/SMNETSTUDIO/StarLive" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="viewGithubLink">GitHub 仓库</span>
+                <span aria-hidden="true">›</span>
+              </a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Open Source Directory -->
-    <section class="section" id="projects">
+    <!-- Open-Source & Infrastructure Product Matrix -->
+    <section class="section" id="suite">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-kicker" data-i18n="projectsKicker">Open Source Directory</p>
+          <p class="section-kicker" data-i18n="suiteKicker">PRODUCT SUITE &amp; DIRECTORY</p>
           <h2>
-            <span data-i18n="projectsTitleMain">全部公开项目。</span>
-            <span class="tone-muted" data-i18n="projectsTitleSub">按状态筛选，即时检索。</span>
+            <span data-i18n="suiteTitleMain">全栈工具与基础设施矩阵。</span>
+            <span class="tone-muted" data-i18n="suiteTitleSub">默认聚焦活跃维护产品。</span>
           </h2>
-          <p data-i18n="projectsLead">收录 SMNETSTUDIO 账号下 11 个开源项目，支持按维护状态筛选或按关键词实时检索。</p>
+          <p data-i18n="suiteLead">覆盖 AI 通信、实时媒体、边缘大文件传输、游戏服运维与安全诊断，支持按类别筛选与关键词实时检索。</p>
+        </div>
+
+        <!-- Compact Language Spectrum Bar -->
+        <div class="spectrum-strip reveal" aria-label="Codebase language distribution">
+          <div class="spectrum-strip-head">
+            <span data-i18n="spectrumLabel">产品矩阵语言构成</span>
+            <span class="spectrum-sub" id="spectrumTotal">11 repositories</span>
+          </div>
+          <div class="spectrum-bar" id="langSpectrumBar" role="img" aria-label="Language distribution bar"></div>
+          <div class="spectrum-legend" id="langSpectrumLegend"></div>
         </div>
 
         <div class="dir-toolbar reveal">
-          <div class="filter-group" role="group" aria-label="Filter projects by status">
-            <button class="filter-btn" id="filterAll" type="button" aria-pressed="true" data-filter="all">全部 (11)</button>
-            <button class="filter-btn" id="filterActive" type="button" aria-pressed="false" data-filter="active">活跃维护 (8)</button>
+          <div class="filter-group" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn" id="filterActive" type="button" aria-pressed="true" data-filter="active">核心活跃 (8)</button>
+            <button class="filter-btn" id="filterInfra" type="button" aria-pressed="false" data-filter="infra">边缘与运维 (4)</button>
+            <button class="filter-btn" id="filterAll" type="button" aria-pressed="false" data-filter="all">全部 (11)</button>
             <button class="filter-btn" id="filterArchived" type="button" aria-pressed="false" data-filter="archived">历史归档 (3)</button>
           </div>
 
@@ -354,8 +589,8 @@
             <input
               id="projectSearch"
               type="search"
-              placeholder="搜索项目名、语言或关键词…"
-              aria-label="Search repositories"
+              placeholder="搜索产品名、领域或技术栈…"
+              aria-label="Search products"
               autocomplete="off"
             />
             <kbd class="search-kbd" id="searchKbd" aria-hidden="true">/</kbd>
@@ -366,147 +601,241 @@
       </div>
     </section>
 
-    <!-- Engineering Stack -->
-    <section class="section section-alt" id="stack">
+    <!-- Engineering Standards & Delivery Architecture -->
+    <section class="section section-alt" id="architecture">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-kicker" data-i18n="stackKicker">Tech Stack</p>
+          <p class="section-kicker" data-i18n="archKicker">ENGINEERING STANDARDS</p>
           <h2>
-            <span data-i18n="stackTitleMain">常用技术栈。</span>
-            <span class="tone-muted" data-i18n="stackTitleSub">简单、稳定、易自部署。</span>
+            <span data-i18n="archTitleMain">以商业交付的标准打造每一行代码。</span>
+            <span class="tone-muted" data-i18n="archTitleSub">可靠、可审计、可长期演进。</span>
           </h2>
-          <p data-i18n="stackLead">按实际场景选择久经验证的技术组合，克制依赖，保持清晰边界。</p>
+          <p data-i18n="archLead">从存储主权到离线门禁，SMNET Studio 的每款核心产品均遵循统一的四项工程契约。</p>
         </div>
 
-        <div class="stack-list reveal">
-          <div class="stack-row">
-            <div class="stack-label" data-i18n="stackLangs">编程语言</div>
-            <div class="stack-items">
-              <span class="stack-tag">TypeScript</span>
-              <span class="stack-tag">Node.js</span>
-              <span class="stack-tag">Go</span>
-              <span class="stack-tag">Python</span>
-              <span class="stack-tag">JavaScript</span>
-              <span class="stack-tag">PHP</span>
+        <div class="arch-matrix reveal">
+          <article class="arch-cell">
+            <div class="arch-num">01</div>
+            <h3 data-i18n="p1Title">数据主权与可插拔存储</h3>
+            <p data-i18n="p1Desc">PostgreSQL 17 作为 ACID 主存储，Redis / Valkey 作为可选且厂商无关的 L2 缓存与协调层，杜绝强制绑定私有云 BaaS。</p>
+          </article>
+          <article class="arch-cell">
+            <div class="arch-num">02</div>
+            <h3 data-i18n="p2Title">零信任边界与出站隔离</h3>
+            <p data-i18n="p2Desc">默认 fail-closed 鉴权、AES-256-GCM AAD 凭证加密、四层 HTTP SSRF 防护与独立 AI/搜索出站网关，隔离外部不可信风险。</p>
+          </article>
+          <article class="arch-cell">
+            <div class="arch-num">03</div>
+            <h3 data-i18n="p3Title">容器化交付与边缘协同</h3>
+            <p data-i18n="p3Desc">单条 docker compose up -d 拉起完整栈，配合 GHCR 预构建镜像、Cloudflare Workers 负载均衡、R2 分片链路与差量 OTA。</p>
+          </article>
+          <article class="arch-cell">
+            <div class="arch-num">04</div>
+            <h3 data-i18n="p4Title">自动化门禁与热配置运维</h3>
+            <p data-i18n="p4Desc">内置类型检查、单元测试与嵌入式数据库离线验收门禁；管理后台支持零重启热配置、分布式账务幂等锁与双语无障碍界面。</p>
+          </article>
+        </div>
+
+        <div class="runtime-specs reveal">
+          <div class="runtime-row">
+            <div class="runtime-label" data-i18n="rtLangs">核心运行时</div>
+            <div class="runtime-tags">
+              <span class="spec-tag">TypeScript</span>
+              <span class="spec-tag">Node.js 22</span>
+              <span class="spec-tag">NestJS</span>
+              <span class="spec-tag">Go</span>
+              <span class="spec-tag">Python</span>
             </div>
           </div>
-
-          <div class="stack-row">
-            <div class="stack-label" data-i18n="stackData">数据与实时通信</div>
-            <div class="stack-items">
-              <span class="stack-tag">PostgreSQL</span>
-              <span class="stack-tag">Redis / Valkey</span>
-              <span class="stack-tag">MySQL</span>
-              <span class="stack-tag">Socket.IO</span>
-              <span class="stack-tag">MediaMTX</span>
-              <span class="stack-tag">Docker Compose</span>
+          <div class="runtime-row">
+            <div class="runtime-label" data-i18n="rtData">存储与实时流媒体</div>
+            <div class="runtime-tags">
+              <span class="spec-tag">PostgreSQL 17</span>
+              <span class="spec-tag">Redis / Valkey</span>
+              <span class="spec-tag">Socket.IO</span>
+              <span class="spec-tag">MediaMTX (RTMP / HLS fMP4)</span>
+              <span class="spec-tag">Mux REST</span>
             </div>
           </div>
-
-          <div class="stack-row">
-            <div class="stack-label" data-i18n="stackEdge">边缘与工程化</div>
-            <div class="stack-items">
-              <span class="stack-tag">Cloudflare Workers</span>
-              <span class="stack-tag">Cloudflare R2 &amp; Pages</span>
-              <span class="stack-tag">GitHub Actions</span>
-              <span class="stack-tag">Hugging Face Spaces</span>
-              <span class="stack-tag">VS Code</span>
+          <div class="runtime-row">
+            <div class="runtime-label" data-i18n="rtEdge">边缘网络与交付</div>
+            <div class="runtime-tags">
+              <span class="spec-tag">Docker Compose</span>
+              <span class="spec-tag">Cloudflare Workers &amp; R2</span>
+              <span class="spec-tag">GitHub Actions / GHCR</span>
+              <span class="spec-tag">FFmpeg Worker</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Philosophy / About -->
-    <section class="section" id="about">
+    <!-- Commercial Licensing, Enterprise & Sponsorship Matrix -->
+    <section class="section" id="commercial">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-kicker" data-i18n="aboutKicker">Philosophy</p>
+          <p class="section-kicker" data-i18n="commKicker">COMMERCIAL &amp; LICENSING</p>
           <h2>
-            <span data-i18n="aboutTitleMain">开发理念。</span>
-            <span class="tone-muted" data-i18n="aboutTitleSub">长期主义的工程选择。</span>
+            <span data-i18n="commTitleMain">清晰的开源与商业合作体系。</span>
+            <span class="tone-muted" data-i18n="commTitleSub">支持从个人探索到企业级运营。</span>
           </h2>
+          <p data-i18n="commLead">无论是个人自托管体验、合法商业化授权与私有化交付，还是开发者生态赞助与品牌投放，均提供透明清晰的合作路径。</p>
         </div>
 
-        <div class="principles-grid">
-          <article class="principle reveal">
-            <div class="principle-num">01</div>
-            <h3 data-i18n="p1Title">自托管优先</h3>
-            <p data-i18n="p1Desc">不锁死特定云平台，数据与密钥由部署者自己掌控；能用单条 docker compose 拉起的服务，绝不增加多余门槛。</p>
+        <div class="tier-grid">
+          <!-- Tier 1: Community -->
+          <article class="tier-card reveal">
+            <div class="tier-head">
+              <div class="tier-kicker" data-i18n="t1Kicker">COMMUNITY</div>
+              <h3 data-i18n="t1Title">开源社区版</h3>
+              <p class="tier-sub" data-i18n="t1Sub">个人与非商业项目免费自部署</p>
+            </div>
+            <div class="tier-price">
+              <span class="tier-amount" data-i18n="t1Price">¥0</span>
+              <span class="tier-unit" data-i18n="t1Unit">Open Source</span>
+            </div>
+            <ul class="tier-list">
+              <li data-i18n="t1Item1">Docker Compose / GHCR 单命令开箱即用</li>
+              <li data-i18n="t1Item2">StarLive 采用 Apache-2.0，允许自由商用</li>
+              <li data-i18n="t1Item3">WeChat-AI 免费用于个人与非商业研究</li>
+              <li data-i18n="t1Item4">完整公开在线文档与开源社区交流支持</li>
+            </ul>
+            <a class="btn btn-secondary tier-cta" href="#suite" data-i18n="t1Cta">获取开源代码</a>
           </article>
-          <article class="principle reveal">
-            <div class="principle-num">02</div>
-            <h3 data-i18n="p2Title">安全与边界</h3>
-            <p data-i18n="p2Desc">默认 fail-closed 鉴权、SSRF 防护、白名单准入与出站隔离网关，在提供强大扩展能力的同时守住安全底线。</p>
+
+          <!-- Tier 2: Commercial & Enterprise (Primary) -->
+          <article class="tier-card is-featured reveal">
+            <div class="tier-accent-bar" aria-hidden="true"></div>
+            <div class="tier-head">
+              <div class="tier-kicker-row">
+                <span class="tier-kicker is-accent" data-i18n="t2Kicker">COMMERCIAL &amp; ENTERPRISE</span>
+                <span class="tier-badge" data-i18n="t2Badge">企业推荐</span>
+              </div>
+              <h3 data-i18n="t2Title">商业授权与私有化定制</h3>
+              <p class="tier-sub" data-i18n="t2Sub">合法商业运营、品牌白标与企业级交付</p>
+            </div>
+            <div class="tier-price">
+              <span class="tier-amount" data-i18n="t2Price">按需报价</span>
+              <span class="tier-unit" data-i18n="t2Unit">商业协议 · SLA</span>
+            </div>
+            <ul class="tier-list">
+              <li data-i18n="t2Item1">WeChat-AI 官方商业授权，解除 Commons Clause 限制并支持 OEM 白标</li>
+              <li data-i18n="t2Item2">高可用多节点舰队部署、PostgreSQL/Redis 生产调优与网关安全加固</li>
+              <li data-i18n="t2Item3">专属功能定制：人设/Chatflow 编排、多支付网关与内部系统集成</li>
+              <li data-i18n="t2Item4">1v1 资深工程师技术支持与长期版本升级保障</li>
+            </ul>
+            <button class="btn btn-primary tier-cta" type="button" data-inquire="license" data-i18n="t2Cta">咨询商业授权与定制</button>
           </article>
-          <article class="principle reveal">
-            <div class="principle-num">03</div>
-            <h3 data-i18n="p3Title">工程质感</h3>
-            <p data-i18n="p3Desc">兼顾后端并发可靠性与前端视觉细节：清晰的文档、自动化验收门禁、双语界面与顺滑的浅深色主题。</p>
+
+          <!-- Tier 3: Sponsorship & Ecosystem -->
+          <article class="tier-card reveal">
+            <div class="tier-head">
+              <div class="tier-kicker" data-i18n="t3Kicker">ECOSYSTEM &amp; ADS</div>
+              <h3 data-i18n="t3Title">品牌赞助与生态投放</h3>
+              <p class="tier-sub" data-i18n="t3Sub">精准触达 AI、云原生与自托管开发者</p>
+            </div>
+            <div class="tier-price">
+              <span class="tier-amount" data-i18n="t3Price">月度 / 季度</span>
+              <span class="tier-unit" data-i18n="t3Unit">生态合作</span>
+            </div>
+            <ul class="tier-list">
+              <li data-i18n="t3Item1">覆盖 3,000+ GitHub Stars 与活跃自托管站长群体的仓库及官网展示位</li>
+              <li data-i18n="t3Item2">契合 LLM API / 算力平台、云服务器 / VPS、托管数据库与开发工具</li>
+              <li data-i18n="t3Item3">支持官方推荐上游接入、联合技术方案文档与社区曝光</li>
+              <li data-i18n="t3Item4">中英双语受众触达，合作形式与排期透明可控</li>
+            </ul>
+            <button class="btn btn-secondary tier-cta" type="button" data-inquire="sponsor" data-i18n="t3Cta">洽谈品牌赞助与投放</button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- Studio Profile (Founder Endorsement) & Inquiry Composer -->
     <section class="section section-alt" id="contact">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="section-kicker" data-i18n="contactKicker">Connect &amp; Contact</p>
+          <p class="section-kicker" data-i18n="contactKicker">STUDIO &amp; INQUIRY DESK</p>
           <h2>
-            <span data-i18n="contactTitleMain">社区交流与商务合作。</span>
-            <span class="tone-muted" data-i18n="contactTitleSub">保持连接。</span>
+            <span data-i18n="contactTitleMain">与工程团队直接对话。</span>
+            <span class="tone-muted" data-i18n="contactTitleSub">高效响应每一项合作需求。</span>
           </h2>
-          <p data-i18n="contactLead">欢迎在 GitHub 或 Telegram 交流技术与部署心得；广告投放、赞助与合作事宜请直接发邮件联系。</p>
+          <p data-i18n="contactLead">技术交流与 Issue 反馈请前往 GitHub 或社群；商业授权、定制交付与广告赞助请通过右侧联络台发送邮件。</p>
         </div>
 
         <div class="contact-grid">
-          <div class="contact-card reveal">
-            <h3 data-i18n="socialTitle">社区与社交</h3>
-            <p data-i18n="socialDesc">追踪项目动态、提交 Issue，或加入交流群与其他开发者互动。</p>
-            <ul class="social-list">
-              <li>
-                <a href="https://github.com/SMNETSTUDIO" target="_blank" rel="noopener noreferrer">
-                  <span>GitHub</span>
-                  <span class="social-end"><span class="sub">@SMNETSTUDIO</span><span class="chev" aria-hidden="true">›</span></span>
-                </a>
-              </li>
-              <li>
-                <a href="https://t.me/smnetstudio" target="_blank" rel="noopener noreferrer">
-                  <span>Telegram</span>
-                  <span class="social-end"><span class="sub">t.me/smnetstudio</span><span class="chev" aria-hidden="true">›</span></span>
-                </a>
-              </li>
-              <li>
-                <a href="https://t.me/smnet_group" target="_blank" rel="noopener noreferrer">
-                  <span data-i18n="socialTgGroup">Telegram 交流群</span>
-                  <span class="social-end"><span class="sub">t.me/smnet_group</span><span class="chev" aria-hidden="true">›</span></span>
-                </a>
-              </li>
-              <li>
-                <a href="https://linux.do/" target="_blank" rel="noopener noreferrer">
-                  <span>LINUX DO</span>
-                  <span class="social-end"><span class="sub">linux.do</span><span class="chev" aria-hidden="true">›</span></span>
-                </a>
-              </li>
-            </ul>
+          <!-- Left: Studio & Founder Credibility + Community Channels -->
+          <div class="studio-side reveal">
+            <div class="founder-card">
+              <div class="founder-head">
+                <img class="founder-avatar" src="./avatar.jpg" width="48" height="48" alt="神墨 Shenmo" decoding="async" />
+                <div>
+                  <div class="founder-name" data-i18n="founderName">神墨 (Shenmo)</div>
+                  <div class="founder-role" data-i18n="founderRole">Founder &amp; Principal Engineer · SMNET Studio</div>
+                </div>
+              </div>
+              <p class="founder-quote" data-i18n="founderQuote">
+                SMNET Studio 自 2024 年起专注打造兼顾工程严谨性与产品体验的自托管软件。每一款公开发布的系统均经过生产级架构设计与自动化门禁验证，致力于把数据与控制权交还给部署者。
+              </p>
+            </div>
+
+            <div class="community-card">
+              <h3 data-i18n="socialTitle">生态与社区渠道</h3>
+              <ul class="social-list">
+                <li>
+                  <a href="https://github.com/SMNETSTUDIO" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <span class="social-end"><span class="sub">@SMNETSTUDIO</span><span class="chev" aria-hidden="true">›</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://t.me/smnetstudio" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="socialTgChannel">Telegram 官方频道</span>
+                    <span class="social-end"><span class="sub">t.me/smnetstudio</span><span class="chev" aria-hidden="true">›</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://t.me/smnet_group" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="socialTgGroup">Telegram 开发者社群</span>
+                    <span class="social-end"><span class="sub">t.me/smnet_group</span><span class="chev" aria-hidden="true">›</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://linux.do/" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="socialLinuxdo">LINUX DO 开源社区</span>
+                    <span class="social-end"><span class="sub">linux.do</span><span class="chev" aria-hidden="true">›</span></span>
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div class="contact-card reveal">
-            <h3 data-i18n="adTitle">广告合作与赞助</h3>
-            <p data-i18n="adDesc">欢迎广告投放、项目赞助与生态合作咨询，来信请简要说明合作形式与预期周期。</p>
-            <div class="email-box">
-              <div class="email-label" data-i18n="adEmailLabel">Business &amp; Advertising Email</div>
-              <div class="email-value">smnetstudio@duck.com</div>
+          <!-- Right: Interactive Business Inquiry Composer -->
+          <div class="inquiry-card reveal">
+            <div class="inquiry-top">
+              <h3 data-i18n="inqTitle">商务联络与需求速递</h3>
+              <span class="response-sla" data-i18n="inqSla">通常 24 小时内回复</span>
             </div>
-            <div class="contact-actions">
-              <a class="btn btn-primary" id="mailtoBtn" href="mailto:smnetstudio@duck.com">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-                <span data-i18n="adMailtoBtn">发送邮件</span>
-              </a>
+            <p class="inquiry-desc" data-i18n="inqDesc">选择合作主题即可自动生成结构化邮件标题与需求清单，一键唤起客户端或复制模板发送。</p>
+
+            <div class="inquiry-tabs" role="radiogroup" aria-label="Business inquiry type">
+              <button class="inq-tab" id="inqTabLicense" type="button" role="radio" aria-checked="true" data-topic="license" data-i18n="inqTabLicense">商业授权 / OEM</button>
+              <button class="inq-tab" id="inqTabEnterprise" type="button" role="radio" aria-checked="false" data-topic="enterprise" data-i18n="inqTabEnterprise">私有化部署 / 定制</button>
+              <button class="inq-tab" id="inqTabSponsor" type="button" role="radio" aria-checked="false" data-topic="sponsor" data-i18n="inqTabSponsor">品牌赞助 / 投放</button>
+            </div>
+
+            <div class="template-box">
+              <div class="template-subject">
+                <span class="template-k" data-i18n="inqSubjectLabel">SUBJECT</span>
+                <span class="template-v" id="inquirySubjectPreview">[商业授权] WeChat-AI / SMNET Studio 咨询</span>
+              </div>
+              <pre class="template-body" id="inquiryTemplatePreview"></pre>
+            </div>
+
+            <div class="email-strip">
+              <div>
+                <div class="email-label" data-i18n="adEmailLabel">官方商务邮箱</div>
+                <div class="email-value">smnetstudio@duck.com</div>
+              </div>
               <button class="copy-email-btn" id="copyEmailBtn" type="button">
                 <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" />
@@ -518,6 +847,26 @@
                 <span id="copyEmailLabel" data-i18n="adCopyBtn">复制邮箱</span>
               </button>
             </div>
+
+            <div class="contact-actions">
+              <a class="btn btn-primary" id="mailtoBtn" href="mailto:smnetstudio@duck.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span data-i18n="adMailtoBtn">发送商务邮件</span>
+              </a>
+              <button class="copy-email-btn" id="copyTemplateBtn" type="button">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 5 5L20 7" />
+                </svg>
+                <span id="copyTemplateLabel" data-i18n="copyTemplateBtn">复制需求模板</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -526,15 +875,40 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <strong data-i18n="footerCopy">© 2027 SMNET Studio · 神墨</strong>
+      <div class="footer-brand-col">
+        <a class="footer-logo" href="#top" aria-label="SMNET Studio">
+          <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true">
+            <rect width="64" height="64" rx="15" fill="#13161c" />
+            <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+            <path d="M34.5 21.5H23.2c-3.4 0-5.7 2-5.7 5s2.3 4.8 5.7 4.8h5.6c3.4 0 5.7 2 5.7 5s-2.3 5-5.7 5H17.5" fill="none" stroke="#f4f5f8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="44.8" cy="21.8" r="4.3" fill="#3b9eff" />
+            <rect x="42.1" y="30.5" width="5.4" height="12.2" rx="2.7" fill="#f4f5f8" />
+          </svg>
+          <strong>SMNET Studio</strong>
+        </a>
+        <p class="footer-tagline" data-i18n="footerTagline">构建私有可控的 AI 智能体、实时互动与边缘基础设施软件。</p>
+        <p class="footer-copy" data-i18n="footerCopy">© 2027 SMNET Studio · 神墨工作室</p>
       </div>
-      <div class="footer-links">
-        <a href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer" data-i18n="footerWechat">WeChat-AI 官网</a>
-        <a href="https://smnetstudio.github.io/StarLive/" target="_blank" rel="noopener noreferrer" data-i18n="footerStarlive">StarLive 官网</a>
-        <a href="https://github.com/SMNETSTUDIO" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://t.me/smnetstudio" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a href="mailto:smnetstudio@duck.com">smnetstudio@duck.com</a>
+
+      <div class="footer-nav-cols">
+        <div class="footer-col">
+          <h4 data-i18n="footerColProducts">旗舰产品</h4>
+          <a href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer">WeChat-AI</a>
+          <a href="https://smnetstudio.github.io/StarLive/" target="_blank" rel="noopener noreferrer">StarLive</a>
+          <a href="https://smnetstudio.github.io/WeChat-AI/docs.html" target="_blank" rel="noopener noreferrer" data-i18n="footerDocs">在线文档中心</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerColCommercial">商业合作</h4>
+          <a href="#commercial" data-i18n="footerLicense">商业授权与 OEM</a>
+          <a href="#commercial" data-i18n="footerSponsor">生态赞助与投放</a>
+          <a href="#contact" data-i18n="footerInquiry">商务联络台</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerColConnect">渠道与联系</h4>
+          <a href="https://github.com/SMNETSTUDIO" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://t.me/smnetstudio" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="mailto:smnetstudio@duck.com">smnetstudio@duck.com</a>
+        </div>
       </div>
     </div>
   </footer>
