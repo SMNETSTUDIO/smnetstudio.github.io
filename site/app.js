@@ -39,7 +39,7 @@
     {
       name: "StarLive",
       url: "https://github.com/SMNETSTUDIO/StarLive",
-      homepage: "",
+      homepage: "https://smnetstudio.github.io/StarLive/",
       language: "TypeScript",
       stars: 179,
       forks: 76,
@@ -213,6 +213,7 @@
       adCopyBtn: "复制邮箱",
       adCopiedBtn: "已复制邮箱",
       footerWechat: "WeChat-AI 官网",
+      footerStarlive: "StarLive 官网",
     },
     en: {
       pageTitle: "SMNET Studio (Shenmo) — Independent Developer & Self-Hosted Open Source",
@@ -280,6 +281,7 @@
       adCopyBtn: "Copy Email",
       adCopiedBtn: "Email Copied",
       footerWechat: "WeChat-AI Site",
+      footerStarlive: "StarLive Site",
     },
   };
 
@@ -445,6 +447,7 @@
               match.stars = Number(remote.stargazers_count || match.stars);
               match.forks = Number(remote.forks_count || match.forks);
               match.archived = Boolean(remote.archived);
+              if (!match.homepage && remote.homepage) match.homepage = String(remote.homepage);
             }
           });
           if (totalStars > 0) liveStats.stars = totalStars;
