@@ -17,3 +17,9 @@ Source for **[https://smnetstudio.github.io/](https://smnetstudio.github.io/)**,
 - **GitHub**: [@SMNETSTUDIO](https://github.com/SMNETSTUDIO)
 - **Telegram**: [@smnetstudio](https://t.me/smnetstudio) · [Group](https://t.me/smnet_group)
 - **Commercial Licensing, Enterprise & Sponsorship**: [smnetstudio@duck.com](mailto:smnetstudio@duck.com)
+
+## License
+
+[Apache-2.0 with Commons Clause](LICENSE)
+
+**No commercial use / no resale**: personal & non-commercial use only. For commercial authorization, please contact [smnetstudio@duck.com](mailto:smnetstudio@duck.com).
