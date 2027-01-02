@@ -4,11 +4,11 @@
   const CONTACT_EMAIL = "smnetstudio@duck.com";
 
   const LANG_COLORS = {
-    TypeScript: "#3178c6",
+    TypeScript: "#0071e3",
     JavaScript: "#d4a72c",
-    Go: "#00add8",
-    PHP: "#4f5d95",
-    Python: "#3572a5",
+    Go: "#00a6d6",
+    PHP: "#6e6e73",
+    Python: "#1d9f4f",
   };
 
   const REPOS = [
@@ -149,33 +149,45 @@
   const I18N = {
     zh: {
       pageTitle: "SMNET Studio（神墨）— 独立开发者与自托管开源项目",
-      navProjects: "开源作品",
+      ecoTag: "开源 · 自托管",
+      navFeatured: "代表作品",
+      navProjects: "开源目录",
       navStack: "技术栈",
       navAbout: "理念",
       navContact: "联系与合作",
-      heroTitle: "你好，我是神墨。专注打造自托管开源工具。",
+      heroEyebrow: "SMNET Studio · 神墨",
+      heroTitleMain: "专注自托管开源工程。",
+      heroTitleSub: "把数据与控制权交还给你。",
       heroLead:
         "独立开发者，长期围绕 AI 智能体、实时直播互动、游戏服务器面板与 Cloudflare 边缘工具进行设计与开源，追求开箱即用、可自部署、不绑架云厂商的工程体验。",
-      heroCtaProjects: "浏览开源项目",
-      heroCtaContact: "联系与合作",
+      heroCtaProjects: "浏览开源作品",
+      heroCtaContact: "商务与社区合作",
+      profileName: "神墨 · SMNET Studio",
       profileBio: "代码语言涉猎 TypeScript、Go、Python、JavaScript 与 PHP，持续维护面向个人与小团队的自托管应用。",
       statStarsLabel: "累计 Stars",
       statForksLabel: "累计 Forks",
       statReposLabel: "公开仓库",
       statFollowersLabel: "关注者",
+      spectrumLabel: "语言分布",
       flagshipLinkLabel: "旗舰项目 · WeChat-AI 官网",
-      featuredKicker: "代表作品",
-      featuredTitle: "代表性自托管项目",
-      featuredLead: "从对话智能体到实时音视频互动，均支持 Docker 一键部署与独立运维。",
+      featuredKicker: "Selected Works",
+      featuredTitleMain: "代表性自托管项目。",
+      featuredTitleSub: "开箱即用，独立运维。",
+      featuredLead: "从对话智能体到实时音视频互动，均支持 Docker 一键部署与无厂商锁定架构。",
+      mwChatUser: "刚加完班到家，有点累",
+      mwChatBot: "先去洗个热水澡吧，我记得你不爱喝冰的，今晚好好歇一会儿。",
+      mwDm1: "画面很清晰，延迟低太多了",
+      mwDm2: "星光流星 ×1 (+120 SC)",
       featWechatDesc:
         "自托管微信角色扮演对话服务：直连腾讯 iLink，PostgreSQL 主存储与可选通用 Redis，内置人设与表情包广场、Chatflow 编排、隔离式 AI 工具网关与多节点舰队。",
       featStarliveTitle: "StarLive 星播",
       featStarliveDesc:
         "可自部署的直播互动平台：推流支持自托管 MediaMTX 与云端 Mux 无缝切换，基于 Socket.IO 实现实时弹幕与互动，并内置星币（StarCoin）虚拟经济系统。",
       visitWebsite: "访问官网",
-      viewRepo: "查看仓库",
-      projectsKicker: "开源目录",
-      projectsTitle: "全部公开项目",
+      viewGithubLink: "GitHub 仓库",
+      projectsKicker: "Open Source Directory",
+      projectsTitleMain: "全部公开项目。",
+      projectsTitleSub: "按状态筛选，即时检索。",
       projectsLead: "收录 SMNETSTUDIO 账号下 11 个开源项目，支持按维护状态筛选或按关键词实时检索。",
       filterAll: "全部",
       filterActive: "活跃维护",
@@ -186,22 +198,25 @@
       badgeArchived: "已归档",
       linkWebsite: "官网 ↗",
       linkRepo: "仓库 ↗",
-      stackKicker: "技术栈",
-      stackTitle: "常用技术栈",
-      stackLead: "按实际场景选择简单、稳定、易自部署的技术组合。",
+      stackKicker: "Tech Stack",
+      stackTitleMain: "常用技术栈。",
+      stackTitleSub: "简单、稳定、易自部署。",
+      stackLead: "按实际场景选择久经验证的技术组合，克制依赖，保持清晰边界。",
       stackLangs: "编程语言",
       stackData: "数据与实时通信",
       stackEdge: "边缘与工程化",
-      aboutKicker: "开发理念",
-      aboutTitle: "开发理念",
+      aboutKicker: "Philosophy",
+      aboutTitleMain: "开发理念。",
+      aboutTitleSub: "长期主义的工程选择。",
       p1Title: "自托管优先",
       p1Desc: "不锁死特定云平台，数据与密钥由部署者自己掌控；能用单条 docker compose 拉起的服务，绝不增加多余门槛。",
       p2Title: "安全与边界",
       p2Desc: "默认 fail-closed 鉴权、SSRF 防护、白名单准入与出站隔离网关，在提供强大扩展能力的同时守住安全底线。",
       p3Title: "工程质感",
       p3Desc: "兼顾后端并发可靠性与前端视觉细节：清晰的文档、自动化验收门禁、双语界面与顺滑的浅深色主题。",
-      contactKicker: "社区与合作",
-      contactTitle: "社区交流与商务合作",
+      contactKicker: "Connect & Contact",
+      contactTitleMain: "社区交流与商务合作。",
+      contactTitleSub: "保持连接。",
       contactLead: "欢迎在 GitHub 或 Telegram 交流技术与部署心得；广告投放、赞助与合作事宜请直接发邮件联系。",
       socialTitle: "社区与社交",
       socialDesc: "追踪项目动态、提交 Issue，或加入交流群与其他开发者互动。",
@@ -212,38 +227,51 @@
       adMailtoBtn: "发送邮件",
       adCopyBtn: "复制邮箱",
       adCopiedBtn: "已复制邮箱",
+      footerCopy: "© 2027 SMNET Studio · 神墨",
       footerWechat: "WeChat-AI 官网",
       footerStarlive: "StarLive 官网",
     },
     en: {
       pageTitle: "SMNET Studio (Shenmo) — Independent Developer & Self-Hosted Open Source",
-      navProjects: "Projects",
+      ecoTag: "Open Source · Self-Hosted",
+      navFeatured: "Featured",
+      navProjects: "Directory",
       navStack: "Stack",
       navAbout: "Philosophy",
       navContact: "Contact",
-      heroTitle: "Hi, I'm Shenmo. Building self-hosted open-source tools.",
+      heroEyebrow: "SMNET Studio · Shenmo",
+      heroTitleMain: "Self-hosted open-source craft.",
+      heroTitleSub: "Built for complete ownership.",
       heroLead:
         "Independent developer crafting open-source AI agents, live-streaming platforms, game server panels, and Cloudflare edge utilities designed for effortless self-hosting with zero vendor lock-in.",
       heroCtaProjects: "Explore Projects",
       heroCtaContact: "Get in Touch",
+      profileName: "Shenmo · SMNET Studio",
       profileBio: "Working across TypeScript, Go, Python, JavaScript, and PHP to maintain practical self-hosted software for individuals and small teams.",
       statStarsLabel: "Total Stars",
       statForksLabel: "Total Forks",
       statReposLabel: "Public Repos",
       statFollowersLabel: "Followers",
+      spectrumLabel: "Languages",
       flagshipLinkLabel: "Flagship · WeChat-AI Website",
       featuredKicker: "Selected Works",
-      featuredTitle: "Featured self-hosted projects",
+      featuredTitleMain: "Featured self-hosted projects.",
+      featuredTitleSub: "Ready to run independently.",
       featuredLead: "From conversational AI agents to real-time live streaming — ready for single-command Docker deployment.",
+      mwChatUser: "Long day of overtime, just got home.",
+      mwChatBot: "Take a hot shower first — I remember you skip iced drinks, so rest up tonight.",
+      mwDm1: "Super crisp stream, way lower latency",
+      mwDm2: "Starlight Meteor ×1 (+120 SC)",
       featWechatDesc:
         "Self-hosted WeChat roleplay agents connecting directly to Tencent iLink with PostgreSQL primary storage, optional provider-agnostic Redis, persona/sticker hubs, Chatflow, and an isolated AI tools gateway.",
       featStarliveTitle: "StarLive",
       featStarliveDesc:
         "Self-hosted live-streaming and interaction platform with switchable MediaMTX or Mux ingest, Socket.IO real-time engagement, and a built-in StarCoin virtual economy.",
       visitWebsite: "Visit Website",
-      viewRepo: "View Repository",
+      viewGithubLink: "GitHub Repo",
       projectsKicker: "Open Source Directory",
-      projectsTitle: "All public projects",
+      projectsTitleMain: "All public projects.",
+      projectsTitleSub: "Filter by status or search live.",
       projectsLead: "11 open-source repositories under SMNETSTUDIO, filterable by maintenance status or live keyword search.",
       filterAll: "All",
       filterActive: "Active",
@@ -255,13 +283,15 @@
       linkWebsite: "Website ↗",
       linkRepo: "Repo ↗",
       stackKicker: "Tech Stack",
-      stackTitle: "Core engineering stack",
-      stackLead: "Simple, battle-tested, and easy-to-self-host tools chosen per problem.",
+      stackTitleMain: "Core engineering stack.",
+      stackTitleSub: "Simple, reliable, self-hostable.",
+      stackLead: "Simple, battle-tested tools chosen per problem with restrained dependencies and clear boundaries.",
       stackLangs: "Languages",
       stackData: "Data & Real-Time",
       stackEdge: "Edge & Cloud",
       aboutKicker: "Philosophy",
-      aboutTitle: "Engineering principles",
+      aboutTitleMain: "Engineering principles.",
+      aboutTitleSub: "Choices built to last.",
       p1Title: "Self-Hosted First",
       p1Desc: "No cloud lock-in. Operators own their data and keys, and services run cleanly with minimal docker compose setup.",
       p2Title: "Security Boundaries",
@@ -269,7 +299,8 @@
       p3Title: "Craft & Polish",
       p3Desc: "Reliable backends paired with thoughtful interfaces: clear docs, offline acceptance checks, bilingual UX, and crisp dark mode.",
       contactKicker: "Connect & Contact",
-      contactTitle: "Community & business inquiries",
+      contactTitleMain: "Community & business inquiries.",
+      contactTitleSub: "Stay connected.",
       contactLead: "Connect on GitHub or Telegram for technical discussions. For advertising, sponsorships, or partnerships, reach out by email.",
       socialTitle: "Community & Social",
       socialDesc: "Follow updates, open issues, or chat with other self-hosters.",
@@ -280,6 +311,7 @@
       adMailtoBtn: "Send Email",
       adCopyBtn: "Copy Email",
       adCopiedBtn: "Email Copied",
+      footerCopy: "© 2027 SMNET Studio · Shenmo",
       footerWechat: "WeChat-AI Site",
       footerStarlive: "StarLive Site",
     },
@@ -312,10 +344,43 @@
     const next = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     const meta = $("themeColor");
-    if (meta) meta.setAttribute("content", next === "dark" ? "#0d0f14" : "#f8f7f4");
+    if (meta) meta.setAttribute("content", next === "dark" ? "#000000" : "#fbfbfd");
     try {
       localStorage.setItem("wa_studio_theme", next);
     } catch (_) {}
+  }
+
+  function renderLanguageSpectrum() {
+    const bar = $("langSpectrumBar");
+    const legend = $("langSpectrumLegend");
+    const totalEl = $("spectrumTotal");
+    if (!bar || !legend) return;
+
+    const counts = {};
+    REPOS.forEach((repo) => {
+      const lang = repo.language || "Other";
+      counts[lang] = (counts[lang] || 0) + 1;
+    });
+
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const total = REPOS.length || 1;
+    if (totalEl) totalEl.textContent = `${total} repos`;
+
+    bar.innerHTML = entries
+      .map(([lang, count]) => {
+        const pct = ((count / total) * 100).toFixed(2);
+        const color = LANG_COLORS[lang] || "#86868b";
+        return `<span class="spectrum-seg" style="width:${pct}%;background:${color}" title="${escapeHtml(lang)}: ${count}"></span>`;
+      })
+      .join("");
+
+    legend.innerHTML = entries
+      .map(([lang, count]) => {
+        const color = LANG_COLORS[lang] || "#86868b";
+        const pct = Math.round((count / total) * 100);
+        return `<span class="spectrum-item"><span class="spectrum-dot" style="background:${color}" aria-hidden="true"></span>${escapeHtml(lang)} ${pct}%</span>`;
+      })
+      .join("");
   }
 
   function renderMetrics() {
@@ -334,6 +399,7 @@
       $("featStarliveStars").textContent = `${formatNumber(sl.stars)} ★`;
       $("featStarliveForks").textContent = `${formatNumber(sl.forks)} forks`;
     }
+    renderLanguageSpectrum();
   }
 
   function updateFilterLabels() {
@@ -373,7 +439,7 @@
 
     grid.innerHTML = filtered
       .map((repo) => {
-        const dotColor = LANG_COLORS[repo.language] || "#64748b";
+        const dotColor = LANG_COLORS[repo.language] || "#86868b";
         const badgeCls = repo.archived ? "is-archived" : "is-active";
         const badgeText = repo.archived ? t("badgeArchived") : t("badgeActive");
         const desc = currentLang === "en" ? repo.en : repo.zh;
@@ -383,7 +449,7 @@
         return `<article class="repo-card">
           <div class="repo-top">
             <a class="repo-title" href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repo.name)}</a>
-            <span class="status-badge ${badgeCls}">${escapeHtml(badgeText)}</span>
+            <span class="status-badge ${badgeCls}"><span class="status-dot" aria-hidden="true"></span>${escapeHtml(badgeText)}</span>
           </div>
           <p class="repo-desc">${escapeHtml(desc)}</p>
           <div class="repo-foot">
@@ -486,6 +552,30 @@
     }
   }
 
+  function initScrollChrome() {
+    const header = $("site-header");
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+    const sections = navLinks
+      .map((a) => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    const onScroll = () => {
+      if (header) header.classList.toggle("is-scrolled", window.scrollY > 40);
+      if (!sections.length) return;
+      const pivot = window.scrollY + 140;
+      let activeId = "";
+      sections.forEach((sec) => {
+        if (sec.offsetTop <= pivot) activeId = sec.id;
+      });
+      navLinks.forEach((a) => {
+        a.classList.toggle("is-active", a.getAttribute("href") === `#${activeId}`);
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   function bindEvents() {
     $("themeToggle").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme");
@@ -511,9 +601,33 @@
       });
     });
 
-    $("projectSearch").addEventListener("input", (e) => {
+    const searchInput = $("projectSearch");
+    const searchWrap = searchInput.closest(".search-box");
+    const syncSearchHasValue = () => {
+      if (searchWrap) searchWrap.classList.toggle("has-value", Boolean(searchInput.value));
+    };
+
+    searchInput.addEventListener("input", (e) => {
       currentQuery = e.target.value || "";
+      syncSearchHasValue();
       renderProjects();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      const isEditable = tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable);
+      if (e.key === "/" && !isEditable && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === "Escape" && document.activeElement === searchInput) {
+        if (searchInput.value) {
+          searchInput.value = "";
+          currentQuery = "";
+          syncSearchHasValue();
+          renderProjects();
+        }
+        searchInput.blur();
+      }
     });
 
     let emailCopyTimer = null;
@@ -531,8 +645,14 @@
       }, 2000);
     });
 
+    const siteHeader = $("site-header");
     const mobileBtn = $("mobileMenuBtn");
     const mobileDrawer = $("mobileDrawer");
+    const syncDrawerTop = () => {
+      if (!siteHeader || !mobileDrawer) return;
+      const bottom = Math.max(52, Math.round(siteHeader.getBoundingClientRect().bottom));
+      mobileDrawer.style.top = `${bottom}px`;
+    };
     const closeDrawer = () => {
       mobileDrawer.classList.remove("open");
       mobileDrawer.setAttribute("aria-hidden", "true");
@@ -541,14 +661,20 @@
 
     mobileBtn.addEventListener("click", () => {
       const opening = !mobileDrawer.classList.contains("open");
+      if (opening) syncDrawerTop();
       mobileDrawer.classList.toggle("open", opening);
       mobileDrawer.setAttribute("aria-hidden", opening ? "false" : "true");
       mobileBtn.setAttribute("aria-expanded", opening ? "true" : "false");
     });
 
+    window.addEventListener("scroll", () => {
+      if (mobileDrawer.classList.contains("open")) syncDrawerTop();
+    }, { passive: true });
+
     mobileDrawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeDrawer));
     window.addEventListener("resize", () => {
       if (window.innerWidth > 980) closeDrawer();
+      else if (mobileDrawer.classList.contains("open")) syncDrawerTop();
     });
   }
 
@@ -567,7 +693,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
     nodes.forEach((n) => io.observe(n));
   }
@@ -576,6 +702,7 @@
   renderMetrics();
   renderProjects();
   bindEvents();
+  initScrollChrome();
   initReveal();
   refreshLiveStatsSilently();
 })();

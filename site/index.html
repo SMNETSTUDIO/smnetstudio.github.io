@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#f8f7f4" id="themeColor" />
+  <meta name="theme-color" content="#fbfbfd" id="themeColor" />
   <title>SMNET Studio（神墨）— 独立开发者与自托管开源项目</title>
   <meta
     name="description"
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
@@ -60,7 +60,7 @@
               : "light";
         document.documentElement.setAttribute("data-theme", theme);
         var meta = document.getElementById("themeColor");
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#0d0f14" : "#f8f7f4");
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#fbfbfd");
         var savedLang = localStorage.getItem("wa_studio_lang");
         var lang = savedLang === "en" ? "en" : "zh";
         document.documentElement.setAttribute("data-lang", lang);
@@ -73,15 +73,29 @@
   </script>
 </head>
 <body>
+  <!-- Unified SMNET Ecosystem Global Ribbon -->
+  <div class="eco-bar" aria-label="SMNET Studio ecosystem">
+    <div class="wrap eco-inner">
+      <nav class="eco-links" aria-label="Ecosystem sites">
+        <a href="https://smnetstudio.github.io/" aria-current="page">SMNET Studio</a>
+        <a href="https://smnetstudio.github.io/WeChat-AI/">WeChat-AI</a>
+        <a href="https://smnetstudio.github.io/StarLive/">StarLive</a>
+      </nav>
+      <span class="eco-meta" data-i18n="ecoTag">Open Source · Self-Hosted</span>
+    </div>
+  </div>
+
+  <!-- Sticky Frosted Navigation -->
   <header id="site-header">
     <div class="wrap nav-inner">
       <a class="brand" href="#top" id="brandLink" aria-label="SMNET Studio Home">
-        <img src="./avatar.jpg" width="28" height="28" alt="" decoding="async" />
+        <img src="./avatar.jpg" width="26" height="26" alt="" decoding="async" />
         <span>SMNET Studio</span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#projects" data-i18n="navProjects">开源作品</a>
+        <a href="#featured" data-i18n="navFeatured">代表作品</a>
+        <a href="#projects" data-i18n="navProjects">开源目录</a>
         <a href="#stack" data-i18n="navStack">技术栈</a>
         <a href="#about" data-i18n="navAbout">理念</a>
         <a href="#contact" data-i18n="navContact">联系与合作</a>
@@ -90,16 +104,16 @@
       <div class="nav-actions">
         <button class="icon-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色/深色主题" title="切换主题">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
           </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
           </svg>
         </button>
         <a
-          class="btn btn-primary btn-sm"
+          class="btn btn-primary btn-xs"
           id="navGithub"
           href="https://github.com/SMNETSTUDIO"
           target="_blank"
@@ -112,7 +126,7 @@
           <span class="nav-gh-label">GitHub</span>
         </a>
         <button class="icon-btn" id="mobileMenuBtn" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
@@ -122,10 +136,14 @@
 
   <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <nav aria-label="Mobile navigation">
-      <a href="#projects" data-i18n="navProjects">开源作品</a>
+      <a href="#featured" data-i18n="navFeatured">代表作品</a>
+      <a href="#projects" data-i18n="navProjects">开源目录</a>
       <a href="#stack" data-i18n="navStack">技术栈</a>
       <a href="#about" data-i18n="navAbout">理念</a>
       <a href="#contact" data-i18n="navContact">联系与合作</a>
+      <div class="drawer-divider" aria-hidden="true"></div>
+      <a href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer">WeChat-AI ↗</a>
+      <a href="https://smnetstudio.github.io/StarLive/" target="_blank" rel="noopener noreferrer">StarLive ↗</a>
     </nav>
   </div>
 
@@ -134,33 +152,38 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">SMNET STUDIO · 神墨 · EST. 2024</p>
-          <h1 data-i18n="heroTitle">你好，我是神墨。专注打造自托管开源工具。</h1>
+          <p class="eyebrow" data-i18n="heroEyebrow">SMNET Studio · 神墨</p>
+          <h1>
+            <span data-i18n="heroTitleMain">专注自托管开源工程。</span>
+            <span class="tone-muted" data-i18n="heroTitleSub">把数据与控制权交还给你。</span>
+          </h1>
           <p class="hero-lead" data-i18n="heroLead">
             独立开发者，长期围绕 AI 智能体、实时直播互动、游戏服务器面板与 Cloudflare 边缘工具进行设计与开源，追求开箱即用、可自部署、不绑架云厂商的工程体验。
           </p>
           <div class="hero-cta">
             <a class="btn btn-primary btn-lg" id="heroProjectsBtn" href="#projects">
-              <span data-i18n="heroCtaProjects">浏览开源项目</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span data-i18n="heroCtaProjects">浏览开源作品</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
-            <a class="btn btn-secondary btn-lg" id="heroContactBtn" href="#contact" data-i18n="heroCtaContact">联系与合作</a>
+            <a class="btn btn-secondary btn-lg" id="heroContactBtn" href="#contact" data-i18n="heroCtaContact">商务与社区合作</a>
           </div>
         </div>
 
+        <!-- Studio Telemetry Monolith -->
         <aside class="profile-card" aria-label="SMNET Studio profile summary">
           <div class="profile-head">
-            <img class="profile-avatar" src="./avatar.jpg" width="68" height="68" alt="神墨 SMNET Studio 头像" />
+            <img class="profile-avatar" src="./avatar.jpg" width="64" height="64" alt="神墨 SMNET Studio 头像" />
             <div class="profile-identity">
-              <div class="profile-name">神墨 · SMNET Studio</div>
-              <div class="profile-handle">@SMNETSTUDIO</div>
+              <div class="profile-name" data-i18n="profileName">神墨 · SMNET Studio</div>
+              <div class="profile-handle">@SMNETSTUDIO · EST. 2024</div>
             </div>
           </div>
           <p class="profile-bio" data-i18n="profileBio">
             代码语言涉猎 TypeScript、Go、Python、JavaScript 与 PHP，持续维护面向个人与小团队的自托管应用。
           </p>
+
           <div class="metrics-grid">
             <div class="metric">
               <div class="metric-value" id="statStars">3,025+</div>
@@ -179,34 +202,64 @@
               <div class="metric-label" data-i18n="statFollowersLabel">关注者</div>
             </div>
           </div>
+
+          <div class="spectrum-block" aria-label="Repository language distribution">
+            <div class="spectrum-head">
+              <span data-i18n="spectrumLabel">语言分布</span>
+              <span class="spectrum-sub" id="spectrumTotal">11 repos</span>
+            </div>
+            <div class="spectrum-bar" id="langSpectrumBar" role="img" aria-label="Language breakdown bar"></div>
+            <div class="spectrum-legend" id="langSpectrumLegend"></div>
+          </div>
+
           <a class="profile-flagship" href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer">
             <span data-i18n="flagshipLinkLabel">旗舰项目 · WeChat-AI 官网</span>
-            <span class="sub">/WeChat-AI/ ↗</span>
+            <span class="sub">/WeChat-AI/ ›</span>
           </a>
         </aside>
       </div>
     </section>
 
     <!-- Flagship Showcase -->
-    <section class="section section-surface" id="featured">
+    <section class="section section-alt" id="featured">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="featuredKicker">Selected Works</p>
-          <h2 data-i18n="featuredTitle">代表性自托管项目</h2>
-          <p data-i18n="featuredLead">从对话智能体到实时音视频互动，均支持 Docker 一键部署与独立运维。</p>
+          <h2>
+            <span data-i18n="featuredTitleMain">代表性自托管项目。</span>
+            <span class="tone-muted" data-i18n="featuredTitleSub">开箱即用，独立运维。</span>
+          </h2>
+          <p data-i18n="featuredLead">从对话智能体到实时音视频互动，均支持 Docker 一键部署与无厂商锁定架构。</p>
         </div>
 
-        <div class="featured-grid reveal">
-          <article class="featured-card">
-            <div class="featured-media">
-              <img src="./wechat-ai-og.jpg" width="1280" height="720" alt="WeChat-AI 项目预览图" loading="lazy" />
+        <div class="featured-grid">
+          <!-- WeChat-AI Showcase Card -->
+          <article class="featured-card reveal">
+            <div class="featured-media is-wechat-stage" aria-hidden="true">
+              <div class="mini-window">
+                <div class="mw-bar">
+                  <div class="mw-dots"><span></span><span></span><span></span></div>
+                  <div class="mw-title">WeChat-AI · iLink Console</div>
+                  <div class="mw-pill-tag is-green">Online</div>
+                </div>
+                <div class="mw-body mw-chat">
+                  <div class="mw-bubble is-user" data-i18n="mwChatUser">刚加完班到家，有点累</div>
+                  <div class="mw-bubble is-bot" data-i18n="mwChatBot">先去洗个热水澡吧，我记得你不爱喝冰的，今晚好好歇一会儿。</div>
+                  <div class="mw-chip-row">
+                    <span class="mw-chip">PostgreSQL 17</span>
+                    <span class="mw-chip">Parallel MCP</span>
+                    <span class="mw-chip">Chatflow</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="featured-body">
               <div class="featured-meta">
                 <span>TypeScript</span>
-                <span>·</span>
+                <span class="meta-sep">·</span>
                 <span id="featWechatStars">2,046 ★</span>
-                <span>·</span>
+                <span class="meta-sep">·</span>
                 <span id="featWechatForks">1,295 forks</span>
               </div>
               <h3>WeChat-AI</h3>
@@ -215,21 +268,46 @@
               </p>
               <div class="featured-actions">
                 <a class="btn btn-primary btn-sm" href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer" data-i18n="visitWebsite">访问官网</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/SMNETSTUDIO/WeChat-AI" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="link-chevron" href="https://github.com/SMNETSTUDIO/WeChat-AI" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="viewGithubLink">GitHub 仓库</span>
+                  <span aria-hidden="true">›</span>
+                </a>
               </div>
             </div>
           </article>
 
-          <article class="featured-card">
-            <div class="featured-media">
-              <img src="./starlive-og.jpg" width="1280" height="720" alt="StarLive 星播 项目预览图" loading="lazy" />
+          <!-- StarLive Showcase Card -->
+          <article class="featured-card reveal">
+            <div class="featured-media is-cinema-stage" aria-hidden="true">
+              <div class="mini-window is-dark">
+                <div class="mw-bar">
+                  <div class="mw-dots"><span></span><span></span><span></span></div>
+                  <div class="mw-title">StarLive · Broadcast Monitor</div>
+                  <div class="mw-pill-tag is-live">LIVE</div>
+                </div>
+                <div class="mw-body mw-cinema">
+                  <div class="mw-stage-top">
+                    <span class="mw-codec">HLS fMP4 · MediaMTX / Mux</span>
+                    <span class="mw-coin">12,600 SC</span>
+                  </div>
+                  <div class="mw-danmaku-list">
+                    <span class="mw-dm is-left" data-i18n="mwDm1">画面很清晰，延迟低太多了</span>
+                    <span class="mw-dm is-right" data-i18n="mwDm2">星光流星 ×1 (+120 SC)</span>
+                  </div>
+                  <div class="mw-stage-foot">
+                    <div class="mw-eq"><span></span><span></span><span></span><span></span></div>
+                    <span class="mw-room-label">room:1024 · Socket.IO</span>
+                  </div>
+                </div>
+              </div>
             </div>
+
             <div class="featured-body">
               <div class="featured-meta">
                 <span>TypeScript</span>
-                <span>·</span>
+                <span class="meta-sep">·</span>
                 <span id="featStarliveStars">179 ★</span>
-                <span>·</span>
+                <span class="meta-sep">·</span>
                 <span id="featStarliveForks">76 forks</span>
               </div>
               <h3 data-i18n="featStarliveTitle">StarLive 星播</h3>
@@ -238,7 +316,10 @@
               </p>
               <div class="featured-actions">
                 <a class="btn btn-primary btn-sm" href="https://smnetstudio.github.io/StarLive/" target="_blank" rel="noopener noreferrer" data-i18n="visitWebsite">访问官网</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/SMNETSTUDIO/StarLive" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a class="link-chevron" href="https://github.com/SMNETSTUDIO/StarLive" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="viewGithubLink">GitHub 仓库</span>
+                  <span aria-hidden="true">›</span>
+                </a>
               </div>
             </div>
           </article>
@@ -251,19 +332,22 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="projectsKicker">Open Source Directory</p>
-          <h2 data-i18n="projectsTitle">全部公开项目</h2>
+          <h2>
+            <span data-i18n="projectsTitleMain">全部公开项目。</span>
+            <span class="tone-muted" data-i18n="projectsTitleSub">按状态筛选，即时检索。</span>
+          </h2>
           <p data-i18n="projectsLead">收录 SMNETSTUDIO 账号下 11 个开源项目，支持按维护状态筛选或按关键词实时检索。</p>
         </div>
 
         <div class="dir-toolbar reveal">
           <div class="filter-group" role="group" aria-label="Filter projects by status">
-            <button class="filter-btn" id="filterAll" type="button" aria-pressed="true" data-filter="all" data-i18n="filterAll">全部 (11)</button>
-            <button class="filter-btn" id="filterActive" type="button" aria-pressed="false" data-filter="active" data-i18n="filterActive">活跃维护 (8)</button>
-            <button class="filter-btn" id="filterArchived" type="button" aria-pressed="false" data-filter="archived" data-i18n="filterArchived">历史归档 (3)</button>
+            <button class="filter-btn" id="filterAll" type="button" aria-pressed="true" data-filter="all">全部 (11)</button>
+            <button class="filter-btn" id="filterActive" type="button" aria-pressed="false" data-filter="active">活跃维护 (8)</button>
+            <button class="filter-btn" id="filterArchived" type="button" aria-pressed="false" data-filter="archived">历史归档 (3)</button>
           </div>
 
           <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
@@ -274,6 +358,7 @@
               aria-label="Search repositories"
               autocomplete="off"
             />
+            <kbd class="search-kbd" id="searchKbd" aria-hidden="true">/</kbd>
           </div>
         </div>
 
@@ -282,12 +367,15 @@
     </section>
 
     <!-- Engineering Stack -->
-    <section class="section section-surface" id="stack">
+    <section class="section section-alt" id="stack">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="stackKicker">Tech Stack</p>
-          <h2 data-i18n="stackTitle">常用技术栈</h2>
-          <p data-i18n="stackLead">按实际场景选择简单、稳定、易自部署的技术组合。</p>
+          <h2>
+            <span data-i18n="stackTitleMain">常用技术栈。</span>
+            <span class="tone-muted" data-i18n="stackTitleSub">简单、稳定、易自部署。</span>
+          </h2>
+          <p data-i18n="stackLead">按实际场景选择久经验证的技术组合，克制依赖，保持清晰边界。</p>
         </div>
 
         <div class="stack-list reveal">
@@ -334,21 +422,24 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="aboutKicker">Philosophy</p>
-          <h2 data-i18n="aboutTitle">开发理念</h2>
+          <h2>
+            <span data-i18n="aboutTitleMain">开发理念。</span>
+            <span class="tone-muted" data-i18n="aboutTitleSub">长期主义的工程选择。</span>
+          </h2>
         </div>
 
-        <div class="principles-grid reveal">
-          <article class="principle">
+        <div class="principles-grid">
+          <article class="principle reveal">
             <div class="principle-num">01</div>
             <h3 data-i18n="p1Title">自托管优先</h3>
             <p data-i18n="p1Desc">不锁死特定云平台，数据与密钥由部署者自己掌控；能用单条 docker compose 拉起的服务，绝不增加多余门槛。</p>
           </article>
-          <article class="principle">
+          <article class="principle reveal">
             <div class="principle-num">02</div>
             <h3 data-i18n="p2Title">安全与边界</h3>
             <p data-i18n="p2Desc">默认 fail-closed 鉴权、SSRF 防护、白名单准入与出站隔离网关，在提供强大扩展能力的同时守住安全底线。</p>
           </article>
-          <article class="principle">
+          <article class="principle reveal">
             <div class="principle-num">03</div>
             <h3 data-i18n="p3Title">工程质感</h3>
             <p data-i18n="p3Desc">兼顾后端并发可靠性与前端视觉细节：清晰的文档、自动化验收门禁、双语界面与顺滑的浅深色主题。</p>
@@ -358,47 +449,50 @@
     </section>
 
     <!-- Contact -->
-    <section class="section section-surface" id="contact">
+    <section class="section section-alt" id="contact">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="section-kicker" data-i18n="contactKicker">Connect &amp; Contact</p>
-          <h2 data-i18n="contactTitle">社区交流与商务合作</h2>
+          <h2>
+            <span data-i18n="contactTitleMain">社区交流与商务合作。</span>
+            <span class="tone-muted" data-i18n="contactTitleSub">保持连接。</span>
+          </h2>
           <p data-i18n="contactLead">欢迎在 GitHub 或 Telegram 交流技术与部署心得；广告投放、赞助与合作事宜请直接发邮件联系。</p>
         </div>
 
-        <div class="contact-grid reveal">
-          <div class="contact-card">
+        <div class="contact-grid">
+          <div class="contact-card reveal">
             <h3 data-i18n="socialTitle">社区与社交</h3>
             <p data-i18n="socialDesc">追踪项目动态、提交 Issue，或加入交流群与其他开发者互动。</p>
             <ul class="social-list">
               <li>
                 <a href="https://github.com/SMNETSTUDIO" target="_blank" rel="noopener noreferrer">
                   <span>GitHub</span>
-                  <span class="sub">@SMNETSTUDIO</span>
+                  <span class="social-end"><span class="sub">@SMNETSTUDIO</span><span class="chev" aria-hidden="true">›</span></span>
                 </a>
               </li>
               <li>
                 <a href="https://t.me/smnetstudio" target="_blank" rel="noopener noreferrer">
                   <span>Telegram</span>
-                  <span class="sub">t.me/smnetstudio</span>
+                  <span class="social-end"><span class="sub">t.me/smnetstudio</span><span class="chev" aria-hidden="true">›</span></span>
                 </a>
               </li>
               <li>
                 <a href="https://t.me/smnet_group" target="_blank" rel="noopener noreferrer">
                   <span data-i18n="socialTgGroup">Telegram 交流群</span>
-                  <span class="sub">t.me/smnet_group</span>
+                  <span class="social-end"><span class="sub">t.me/smnet_group</span><span class="chev" aria-hidden="true">›</span></span>
                 </a>
               </li>
               <li>
                 <a href="https://linux.do/" target="_blank" rel="noopener noreferrer">
                   <span>LINUX DO</span>
-                  <span class="sub">linux.do</span>
+                  <span class="social-end"><span class="sub">linux.do</span><span class="chev" aria-hidden="true">›</span></span>
                 </a>
               </li>
             </ul>
           </div>
 
-          <div class="contact-card">
+          <div class="contact-card reveal">
             <h3 data-i18n="adTitle">广告合作与赞助</h3>
             <p data-i18n="adDesc">欢迎广告投放、项目赞助与生态合作咨询，来信请简要说明合作形式与预期周期。</p>
             <div class="email-box">
@@ -407,16 +501,19 @@
             </div>
             <div class="contact-actions">
               <a class="btn btn-primary" id="mailtoBtn" href="mailto:smnetstudio@duck.com">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="2" y="4" width="20" height="16" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
                 <span data-i18n="adMailtoBtn">发送邮件</span>
               </a>
               <button class="copy-email-btn" id="copyEmailBtn" type="button">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 5 5L20 7" />
                 </svg>
                 <span id="copyEmailLabel" data-i18n="adCopyBtn">复制邮箱</span>
               </button>
@@ -429,7 +526,9 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <div><strong>© 2026 SMNET Studio · 神墨</strong></div>
+      <div class="footer-brand">
+        <strong data-i18n="footerCopy">© 2027 SMNET Studio · 神墨</strong>
+      </div>
       <div class="footer-links">
         <a href="https://smnetstudio.github.io/WeChat-AI/" target="_blank" rel="noopener noreferrer" data-i18n="footerWechat">WeChat-AI 官网</a>
         <a href="https://smnetstudio.github.io/StarLive/" target="_blank" rel="noopener noreferrer" data-i18n="footerStarlive">StarLive 官网</a>
